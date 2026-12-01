@@ -98,7 +98,7 @@ def _prepare_nchar(x, type_, keep_na):
             f"got {type_}"
         )
     if keep_na is None:
-        keep_na = type != "width"
+        keep_na = type_ != "width"
 
     return x, keep_na
 

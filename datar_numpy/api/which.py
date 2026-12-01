@@ -21,9 +21,11 @@ def _which(x):
 
 @which_min.register(object, backend="numpy")
 def _which_min(x):
-    return np.argmin(x)
+    # R's which.min() ignores NAs
+    return np.nanargmin(x)
 
 
 @which_max.register(object, backend="numpy")
 def _which_max(x):
-    return np.argmax(x)
+    # R's which.max() ignores NAs
+    return np.nanargmax(x)

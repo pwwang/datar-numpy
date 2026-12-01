@@ -373,3 +373,32 @@ def test_as_date_error():
 
     out = as_date("1990-1-1", format="%Y", optional=True)
     assert np.isnan(out)
+
+
+def test_is_true_strict():
+    assert_equal(is_true(1), False)
+    assert_equal(is_true(1.0), False)
+    assert_equal(is_true(np.array(1)), False)
+    assert_equal(is_true(np.array(True)), True)
+    assert_equal(is_true(True), True)
+
+
+def test_is_false_strict():
+    assert_equal(is_false(0), False)
+    assert_equal(is_false(0.0), False)
+    assert_equal(is_false(np.array(0)), False)
+    assert_equal(is_false(np.array(False)), True)
+    assert_equal(is_false(False), True)
+
+
+def test_is_integer_bool():
+    assert_equal(is_integer(True), False)
+    assert_equal(is_integer(False), False)
+    assert_equal(is_numeric(True), False)
+
+
+def test_as_date_default_origin():
+    # R's as.Date() defaults the origin to 1970-01-01
+    assert_equal(as_date(0), datetime.date(1970, 1, 1))
+    assert_equal(as_date(1), datetime.date(1970, 1, 2))
+    assert_equal(as_date(-1), datetime.date(1969, 12, 31))

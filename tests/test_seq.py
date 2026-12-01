@@ -142,3 +142,36 @@ def test_seq_len():
 def test_match():
     assert_iterable_equal(match([1, 2, 3], [2, 3, 4]), [-1, 0, 1])
     assert_iterable_equal(match([1, 2, 3], [2, 3, 4], nomatch=0), [0, 0, 1])
+
+
+def test_match_duplicated_table():
+    # R's match() returns the first occurrence
+    table = [2, 2, 3, 3, 2, 2, 3] * 5
+    assert_equal(match(3, table), 2)
+    assert_equal(match(2, table), 0)
+    assert_iterable_equal(match([9, 2], [2, 2, 3]), [-1, 0])
+
+
+def test_order_with_nulls():
+    assert_iterable_equal(
+        order(np.array(["b", "a", None], dtype=object)), [1, 0, 2]
+    )
+    assert_iterable_equal(
+        order(np.array(["b", "a", None], dtype=object), na_last=False),
+        [2, 1, 0],
+    )
+    assert_iterable_equal(
+        order(
+            np.array(["c", None, "a", "b"], dtype=object), decreasing=True
+        ),
+        [0, 3, 2, 1],
+    )
+    assert_iterable_equal(
+        sort(np.array(["b", None, "a"], dtype=object)), ["a", "b", None]
+    )
+
+
+def test_rank_first():
+    assert_iterable_equal(
+        rank([1, 2, 2, 3], ties_method="first"), [1, 2, 3, 4]
+    )

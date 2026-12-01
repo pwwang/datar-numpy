@@ -179,3 +179,30 @@ def test_nzchar():
     assert_iterable_equal(
         nzchar(["a", "", None], keep_na=True), [True, False, None]
     )
+
+
+def test_chartr_overlapping():
+    # translation must be simultaneous, not sequential
+    assert_equal(chartr("ab", "ba", "abcd"), "bacd")
+    assert_equal(chartr("ab", "ba", ["ab", "cd"]), ["ba", "cd"])
+
+
+def test_nchar_keep_na_none():
+    # keep_na=None defaults to type_ != "width"
+    assert_equal(nchar(None, type_="width", keep_na=None), 2)
+    assert_equal(nchar(None, type_="chars", keep_na=None), np.nan)
+    assert_equal(nchar(None, type_="bytes", keep_na=None), np.nan)
+
+
+def test_nchar_empty():
+    assert_iterable_equal(nchar([]), [])
+
+
+def test_strtoi_empty():
+    assert_iterable_equal(strtoi([]), [])
+
+
+def test_strsplit_scalar():
+    out = strsplit("a,b", ",")
+    assert out.shape == (1,)
+    assert_iterable_equal(out[0], ["a", "b"])

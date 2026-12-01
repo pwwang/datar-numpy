@@ -135,7 +135,16 @@ def _is_numeric(x: Any) -> bool:
 
 @is_true.register(object, backend="numpy")
 def _is_true(x: Any) -> bool:
-    return x is True or np.array_equal(x, True)
+    if isinstance(x, np.bool_):
+        x = x.item()
+    if x is True:
+        return True
+    return (
+        isinstance(x, np.ndarray)
+        and x.shape == ()
+        and x.dtype.kind == "b"
+        and x.item() is True
+    )
 
 
 @as_character.register(object, backend="numpy")

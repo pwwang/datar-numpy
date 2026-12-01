@@ -113,8 +113,9 @@ def _as_date_int(
     if isinstance(origin, str):
         origin = _as_date_str(origin)
 
-    if origin is None:  # pragma: no cover
-        origin = datetime.date(1969, 12, 31)
+    if origin is None:
+        # R's as.Date() defaults the origin to 1970-01-01
+        origin = datetime.date(1970, 1, 1)
 
     dt = origin + datetime.timedelta(days=int(x)) + tz
 

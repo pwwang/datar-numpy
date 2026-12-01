@@ -327,6 +327,8 @@ def _nchar(
     _na_len: int = 2,
 ):
     x, keep_na = _prepare_nchar(x, type_, keep_na)
+    if not np.size(x):
+        return np.array([], dtype=int)
     return _nchar_(
         x,
         retn=type_,

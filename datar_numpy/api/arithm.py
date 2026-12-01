@@ -47,6 +47,14 @@ def _cov(x, y=None, na_rm: bool = False, ddof: int = 1):
         raise ValueError(
             "In `cov(...)`: `y` must be provided if `x` is a vector"
         )
+    if na_rm:
+        x = make_array(x)
+        y = make_array(y)
+        mask = ~(is_null(x) | is_null(y))
+        if not np.any(mask):
+            return np.nan
+        x = x[mask]
+        y = y[mask]
     return np.cov(x, y, ddof=ddof)[0, 1]
 
 

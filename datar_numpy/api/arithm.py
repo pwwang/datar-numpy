@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 from datar.apis.base import (
     ceiling,
@@ -66,13 +68,23 @@ def _median(x, na_rm: bool = False):
 @pmax.register(object, backend="numpy")
 def _pmax(x, *more, na_rm: bool = False):
     arrs = np.broadcast_arrays(x, *more)
-    return np.nanmax(arrs, axis=0) if na_rm or na_rm else np.max(arrs, axis=0)
+    if na_rm:
+        with warnings.catch_warnings():
+            # R's pmax(..., na.rm=TRUE) returns NA silently for all-NA
+            warnings.simplefilter("ignore", RuntimeWarning)
+            return np.nanmax(arrs, axis=0)
+    return np.max(arrs, axis=0)
 
 
 @pmin.register(object, backend="numpy")
 def _pmin(x, *more, na_rm: bool = False):
     arrs = np.broadcast_arrays(x, *more)
-    return np.nanmin(arrs, axis=0) if na_rm or na_rm else np.min(arrs, axis=0)
+    if na_rm:
+        with warnings.catch_warnings():
+            # R's pmin(..., na.rm=TRUE) returns NA silently for all-NA
+            warnings.simplefilter("ignore", RuntimeWarning)
+            return np.nanmin(arrs, axis=0)
+    return np.min(arrs, axis=0)
 
 
 @sqrt.register(object, backend="numpy")

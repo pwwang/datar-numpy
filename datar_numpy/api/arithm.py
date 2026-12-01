@@ -155,9 +155,10 @@ def _sign(x):
 def _signif(x, digits: int = 6):
     if is_scalar(x) and x == 0:
         return x
-    digits = digits - np.ceil(np.log10(np.abs(x)))
-    digits = np.broadcast_arrays(0, digits.astype(int))  # type: ignore
-    digits = np.nanmax(digits, axis=0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        digits = digits - np.ceil(np.log10(np.abs(x)))
+        digits = np.broadcast_arrays(0, digits.astype(int))  # type: ignore
+        digits = np.nanmax(digits, axis=0)
     return np.vectorize(np.round)(x, digits)
 
 

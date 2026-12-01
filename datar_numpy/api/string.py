@@ -214,7 +214,9 @@ def _strsplit(x, split, fixed=False):
         return sep.split(string)
 
     if is_scalar(x) and is_scalar(split):
-        return np.array([split_str(x, split)], dtype=object)
+        out = np.empty(1, dtype=object)
+        out[0] = split_str(x, split)
+        return out
     return np.vectorize(split_str, [object])(x, split)
 
 

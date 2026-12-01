@@ -96,7 +96,16 @@ def _is_finite(x: Any) -> bool:
 
 @is_false.register(object, backend="numpy")
 def _is_false(x: Any) -> bool:
-    return x is False or np.array_equal(x, False)
+    if isinstance(x, np.bool_):
+        x = x.item()
+    if x is False:
+        return True
+    return (
+        isinstance(x, np.ndarray)
+        and x.shape == ()
+        and x.dtype.kind == "b"
+        and x.item() is False
+    )
 
 
 @is_infinite.register(object, backend="numpy")

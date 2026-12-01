@@ -103,3 +103,32 @@ def flatten_slice(x: slice) -> npt.NDArray[np.int_]:
     if x.step == 1:
         stop += 1
     return np.arange(start, stop, x.step)
+
+# >>> fast-anything: datar_numpy.utils.is_scalar >>>
+# Uses the verified Rust port. FAST_ANYTHING_DISABLE=1 runs
+# the Python above instead.
+# Undo with:  fast-anything disable datar_numpy.utils.is_scalar
+
+
+def _fast_anything_load():
+    import os  # noqa: E401
+    import sys  # noqa: E401
+    if os.environ.get("FAST_ANYTHING_DISABLE"):
+        return None
+    lib = os.path.normpath(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "../.fast/lib")
+    )
+    if lib not in sys.path:
+        sys.path.append(lib)
+    try:
+        from fa_datar_numpy_utils_is_scalar import is_scalar
+    except ImportError:
+        return None
+    return is_scalar
+
+
+is_scalar = _fast_anything_load() or is_scalar
+del _fast_anything_load
+
+# <<< fast-anything: datar_numpy.utils.is_scalar <<<

@@ -95,15 +95,23 @@ def _lengths(x) -> NDArray[np.int_]:
 
 @order.register(object, backend="numpy")
 def _order(x, decreasing: bool = False, na_last: bool = True):
-    and_ = not na_last and decreasing
-    or_ = not na_last or decreasing
-    na = -np.inf if or_ and not and_ else np.inf
-
     x = make_array(x)
-    x = np.where(is_null(x), na, x)
-    out = np.argsort(x)
+    nulls = np.asarray(is_null(x), dtype=bool)
+    if not np.any(nulls):
+        out = np.argsort(x)
+        return out[::-1] if decreasing else out
 
-    return out[::-1] if decreasing else out
+    # Sort the non-null values first and place the nulls at the front
+    # or the back, so that object arrays with nulls (e.g. strings with
+    # None) can be ordered as well.
+    keep = np.flatnonzero(~nulls)
+    out = keep[np.argsort(x[keep])]
+    if decreasing:
+        out = out[::-1]
+    null_idx = np.flatnonzero(nulls)
+    if na_last:
+        return np.concatenate([out, null_idx])
+    return np.concatenate([null_idx, out])
 
 
 @sort.register(object, backend="numpy")

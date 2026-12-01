@@ -137,4 +137,6 @@ def _head(x, n: int = 6):
 
 @tail.register(object, backend="numpy")
 def _tail(x, n: int = 6):
-    return make_array(x)[-n:]
+    x = make_array(x)
+    # x[-0:] returns the whole array, but tail(x, 0) should be empty
+    return x[:0] if n == 0 else x[-n:]

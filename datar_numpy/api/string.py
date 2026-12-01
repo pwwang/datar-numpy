@@ -278,7 +278,7 @@ def _endswith(x, suffix):
 
 @strtoi.register(object, backend="numpy")
 def _strtoi(x, base=0):
-    return np.vectorize(int, excluded={"base"})(x, base=base)
+    return np.vectorize(int, excluded={"base"}, otypes=[int])(x, base=base)
 
 
 @trimws.register(object, backend="numpy")

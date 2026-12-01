@@ -227,7 +227,7 @@ def _seq_len_int(length_out):
 
 @match.register(object, backend="numpy")
 def _match(x, table, nomatch=-1):
-    sorter = np.argsort(table)
+    sorter = np.argsort(table, kind="stable")
     searched = np.searchsorted(table, x, sorter=sorter).ravel()
     out = sorter.take(searched, mode="clip")
     out[~np.isin(x, table)] = nomatch

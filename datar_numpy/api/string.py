@@ -152,7 +152,7 @@ def _grep(
     fixed=False,
     invert=False,
 ):
-    pattern = _warn_more_pat_or_rep(pattern, "grepl")
+    pattern = _warn_more_pat_or_rep(pattern, "grep")
     matched = _match(
         x,
         pattern,

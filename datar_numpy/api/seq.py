@@ -140,6 +140,10 @@ def _rank(x, na_last: bool = True, ties_method: str = "average"):
             "`rank` requires `scipy` package.\n" "Try: pip install -U scipy"
         ) from imperr
 
+    # R's ties methods use different names in scipy
+    ties_method = {"first": "ordinal"}.get(
+        ties_method, ties_method
+    )
     return stats.rankdata(x, method=ties_method)
 
 

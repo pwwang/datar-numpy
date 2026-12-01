@@ -309,10 +309,11 @@ def _chartr(old, new, x):
     old = _warn_more_pat_or_rep(old, "chartr", "old")
     new = _warn_more_pat_or_rep(new, "chartr", "new")
 
-    new = new[: len(old)]
-    for oldc, newc in zip(old, new):
-        x = np.char.replace(x, oldc, newc)
-    return x
+    # Translate all characters at once; sequential replacement corrupts
+    # overlapping translations,
+    # e.g. chartr("ab", "ba", "ab") -> "aa" instead of "ba"
+    table = {ord(oc): nc for oc, nc in zip(old, new[: len(old)])}
+    return np.vectorize(lambda s: s.translate(table), otypes=[str])(x)
 
 
 @nchar.register(object, backend="numpy")

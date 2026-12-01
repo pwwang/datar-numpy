@@ -35,6 +35,10 @@ from .constants import NULL
 
 
 def _is_type(x, pytype, npdtype):
+    if isinstance(x, bool) and pytype is not bool:
+        # In R, logical is a separate type:
+        # is.integer(TRUE) -> FALSE, is.numeric(TRUE) -> FALSE
+        return False
     if isinstance(x, pytype):
         return True
 

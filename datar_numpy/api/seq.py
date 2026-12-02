@@ -81,6 +81,7 @@ def _c(*args):
 
 @length.register(object, backend="numpy")
 def _length(x):
+    # Match the pandas backend: 2-D arrays count rows, not elements.
     return make_array(x).shape[0]
 
 

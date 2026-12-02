@@ -63,6 +63,17 @@ def test_length():
     assert_equal(length([[1, 2], [3, 4]]), 2)
 
 
+def test_length_2d_is_row_count():
+    """A 2-D array is table-like here, so length is the number of rows.
+
+    R would report rows * columns (a matrix is a flat vector with a dim
+    attribute), but datar does not model a 2-D ndarray as an R matrix. This
+    matches the pandas backend, which uses x.shape[0].
+    """
+    assert_equal(length(np.arange(6).reshape(2, 3)), 2)
+    assert_equal(length(np.array([[0], [1], [2]])), 3)
+
+
 def test_lengths():
     assert_iterable_equal(lengths(1), [1])
     assert_iterable_equal(lengths([1, 2]), [1, 1])

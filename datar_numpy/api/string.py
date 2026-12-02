@@ -98,7 +98,7 @@ def _prepare_nchar(x, type_, keep_na):
             f"got {type_}"
         )
     if keep_na is None:
-        keep_na = type != "width"
+        keep_na = type_ != "width"
 
     return x, keep_na
 
@@ -152,7 +152,7 @@ def _grep(
     fixed=False,
     invert=False,
 ):
-    pattern = _warn_more_pat_or_rep(pattern, "grepl")
+    pattern = _warn_more_pat_or_rep(pattern, "grep")
     matched = _match(
         x,
         pattern,
@@ -214,7 +214,9 @@ def _strsplit(x, split, fixed=False):
         return sep.split(string)
 
     if is_scalar(x) and is_scalar(split):
-        return np.array([split_str(x, split)], dtype=object)
+        out = np.empty(1, dtype=object)
+        out[0] = split_str(x, split)
+        return out
     return np.vectorize(split_str, [object])(x, split)
 
 
@@ -276,7 +278,7 @@ def _endswith(x, suffix):
 
 @strtoi.register(object, backend="numpy")
 def _strtoi(x, base=0):
-    return np.vectorize(int, excluded={"base"})(x, base=base)
+    return np.vectorize(int, excluded={"base"}, otypes=[int])(x, base=base)
 
 
 @trimws.register(object, backend="numpy")
@@ -309,10 +311,11 @@ def _chartr(old, new, x):
     old = _warn_more_pat_or_rep(old, "chartr", "old")
     new = _warn_more_pat_or_rep(new, "chartr", "new")
 
-    new = new[: len(old)]
-    for oldc, newc in zip(old, new):
-        x = np.char.replace(x, oldc, newc)
-    return x
+    # Translate all characters at once; sequential replacement corrupts
+    # overlapping translations,
+    # e.g. chartr("ab", "ba", "ab") -> "aa" instead of "ba"
+    table = {ord(oc): nc for oc, nc in zip(old, new[: len(old)])}
+    return np.vectorize(lambda s: s.translate(table), otypes=[str])(x)
 
 
 @nchar.register(object, backend="numpy")
@@ -324,6 +327,8 @@ def _nchar(
     _na_len: int = 2,
 ):
     x, keep_na = _prepare_nchar(x, type_, keep_na)
+    if not np.size(x):
+        return np.array([], dtype=int)
     return _nchar_(
         x,
         retn=type_,

@@ -63,6 +63,17 @@ def test_length():
     assert_equal(length([[1, 2], [3, 4]]), 2)
 
 
+def test_length_2d_is_row_count():
+    """A 2-D array is table-like here, so length is the number of rows.
+
+    R would report rows * columns (a matrix is a flat vector with a dim
+    attribute), but datar does not model a 2-D ndarray as an R matrix. This
+    matches the pandas backend, which uses x.shape[0].
+    """
+    assert_equal(length(np.arange(6).reshape(2, 3)), 2)
+    assert_equal(length(np.array([[0], [1], [2]])), 3)
+
+
 def test_lengths():
     assert_iterable_equal(lengths(1), [1])
     assert_iterable_equal(lengths([1, 2]), [1, 1])
@@ -126,7 +137,14 @@ def test_seq():
     assert_iterable_equal(seq(None, length_out=3), [1, 2, 3])
     assert_iterable_equal(seq(None, to=3), [1, 2, 3])
     assert_iterable_equal(seq(3), [1, 2, 3])
-    assert_iterable_equal(seq(1, 3, length_out=2), [1, 2])
+    # R: seq(1, 3, length.out = 2) -> 1 3
+    assert_iterable_equal(seq(1, 3, length_out=2), [1, 3])
+    assert_iterable_equal(seq(1, 5, length_out=3), [1, 3, 5])
+    assert_iterable_equal(seq(1, 10, length_out=4), [1, 4, 7, 10])
+    assert_iterable_equal(seq(5, 1, length_out=3), [5, 3, 1])
+    assert_iterable_equal(seq(0, 1, length_out=5), [0, 0.25, 0.5, 0.75, 1])
+    assert_iterable_equal(seq(1, 5, length_out=1), [1])
+    assert_iterable_equal(seq(1, 5, length_out=0), [])
 
 
 def test_seq_along():
@@ -142,3 +160,36 @@ def test_seq_len():
 def test_match():
     assert_iterable_equal(match([1, 2, 3], [2, 3, 4]), [-1, 0, 1])
     assert_iterable_equal(match([1, 2, 3], [2, 3, 4], nomatch=0), [0, 0, 1])
+
+
+def test_match_duplicated_table():
+    # R's match() returns the first occurrence
+    table = [2, 2, 3, 3, 2, 2, 3] * 5
+    assert_equal(match(3, table), 2)
+    assert_equal(match(2, table), 0)
+    assert_iterable_equal(match([9, 2], [2, 2, 3]), [-1, 0])
+
+
+def test_order_with_nulls():
+    assert_iterable_equal(
+        order(np.array(["b", "a", None], dtype=object)), [1, 0, 2]
+    )
+    assert_iterable_equal(
+        order(np.array(["b", "a", None], dtype=object), na_last=False),
+        [2, 1, 0],
+    )
+    assert_iterable_equal(
+        order(
+            np.array(["c", None, "a", "b"], dtype=object), decreasing=True
+        ),
+        [0, 3, 2, 1],
+    )
+    assert_iterable_equal(
+        sort(np.array(["b", None, "a"], dtype=object)), ["a", "b", None]
+    )
+
+
+def test_rank_first():
+    assert_iterable_equal(
+        rank([1, 2, 2, 3], ties_method="first"), [1, 2, 3, 4]
+    )

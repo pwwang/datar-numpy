@@ -18,8 +18,25 @@ Version = namedtuple("Version", ["major", "minor", "patch"])
 
 @lru_cache(maxsize=1)
 def numpy_version() -> Version:
-    """Get the version of numpy"""
-    return Version(*map(int, np.__version__.split(".")[:3]))
+    """Get the version of numpy
+
+    Only the leading numeric components are used, so pre-release and local
+    builds ("2.3.0rc1", "2.5.0.dev0", "2.0.0+local") and a short version
+    string ("2.1") no longer raise ValueError/TypeError. The suffix is
+    dropped, which also keeps the result comparable with a plain tuple.
+    """
+    parts = []
+    for component in np.__version__.split(".")[:3]:
+        digits = ""
+        for char in component:
+            if not char.isdigit():
+                break
+            digits += char
+        if digits:
+            parts.append(int(digits))
+
+    parts.extend([0] * (3 - len(parts)))
+    return Version(*parts)
 
 
 def is_scalar(x: Any) -> bool:

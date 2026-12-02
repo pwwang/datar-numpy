@@ -228,3 +228,24 @@ def test_quantile():
             [1.1666666666666667, 2.8333333333333335],
             approx=True,
         )
+
+
+def test_signif_array_with_zero_no_warning():
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        out = signif(np.array([0.0, 1.234]), 2)
+    assert_iterable_equal(out, [0.0, 1.2])
+
+
+def test_pmax_pmin_all_na_no_warning():
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert_equal(pmax([np.nan], [np.nan], na_rm=True), np.nan)
+        assert_equal(pmin([np.nan], [np.nan], na_rm=True), np.nan)
+
+
+def test_cov_na_rm():
+    assert_equal(cov([1, 2, np.nan], [4, 5, 6], na_rm=True), 0.5)
+    assert np.isnan(cov([1, 2, np.nan], [4, 5, 6]))

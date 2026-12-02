@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 from datar.apis.base import (
     ceiling,
@@ -45,6 +47,14 @@ def _cov(x, y=None, na_rm: bool = False, ddof: int = 1):
         raise ValueError(
             "In `cov(...)`: `y` must be provided if `x` is a vector"
         )
+    if na_rm:
+        x = make_array(x)
+        y = make_array(y)
+        mask = ~(is_null(x) | is_null(y))
+        if not np.any(mask):
+            return np.nan
+        x = x[mask]
+        y = y[mask]
     return np.cov(x, y, ddof=ddof)[0, 1]
 
 
@@ -66,13 +76,23 @@ def _median(x, na_rm: bool = False):
 @pmax.register(object, backend="numpy")
 def _pmax(x, *more, na_rm: bool = False):
     arrs = np.broadcast_arrays(x, *more)
-    return np.nanmax(arrs, axis=0) if na_rm or na_rm else np.max(arrs, axis=0)
+    if na_rm:
+        with warnings.catch_warnings():
+            # R's pmax(..., na.rm=TRUE) returns NA silently for all-NA
+            warnings.simplefilter("ignore", RuntimeWarning)
+            return np.nanmax(arrs, axis=0)
+    return np.max(arrs, axis=0)
 
 
 @pmin.register(object, backend="numpy")
 def _pmin(x, *more, na_rm: bool = False):
     arrs = np.broadcast_arrays(x, *more)
-    return np.nanmin(arrs, axis=0) if na_rm or na_rm else np.min(arrs, axis=0)
+    if na_rm:
+        with warnings.catch_warnings():
+            # R's pmin(..., na.rm=TRUE) returns NA silently for all-NA
+            warnings.simplefilter("ignore", RuntimeWarning)
+            return np.nanmin(arrs, axis=0)
+    return np.min(arrs, axis=0)
 
 
 @sqrt.register(object, backend="numpy")
@@ -155,9 +175,10 @@ def _sign(x):
 def _signif(x, digits: int = 6):
     if is_scalar(x) and x == 0:
         return x
-    digits = digits - np.ceil(np.log10(np.abs(x)))
-    digits = np.broadcast_arrays(0, digits.astype(int))  # type: ignore
-    digits = np.nanmax(digits, axis=0)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        digits = digits - np.ceil(np.log10(np.abs(x)))
+        digits = np.broadcast_arrays(0, digits.astype(int))  # type: ignore
+        digits = np.nanmax(digits, axis=0)
     return np.vectorize(np.round)(x, digits)
 
 

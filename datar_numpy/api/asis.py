@@ -35,6 +35,10 @@ from .constants import NULL
 
 
 def _is_type(x, pytype, npdtype):
+    if isinstance(x, bool) and pytype is not bool:
+        # In R, logical is a separate type:
+        # is.integer(TRUE) -> FALSE, is.numeric(TRUE) -> FALSE
+        return False
     if isinstance(x, pytype):
         return True
 
@@ -96,7 +100,16 @@ def _is_finite(x: Any) -> bool:
 
 @is_false.register(object, backend="numpy")
 def _is_false(x: Any) -> bool:
-    return x is False or np.array_equal(x, False)
+    if isinstance(x, np.bool_):
+        x = x.item()
+    if x is False:
+        return True
+    return (
+        isinstance(x, np.ndarray)
+        and x.shape == ()
+        and x.dtype.kind == "b"
+        and x.item() is False
+    )
 
 
 @is_infinite.register(object, backend="numpy")
@@ -126,7 +139,16 @@ def _is_numeric(x: Any) -> bool:
 
 @is_true.register(object, backend="numpy")
 def _is_true(x: Any) -> bool:
-    return x is True or np.array_equal(x, True)
+    if isinstance(x, np.bool_):
+        x = x.item()
+    if x is True:
+        return True
+    return (
+        isinstance(x, np.ndarray)
+        and x.shape == ()
+        and x.dtype.kind == "b"
+        and x.item() is True
+    )
 
 
 @as_character.register(object, backend="numpy")

@@ -17,6 +17,7 @@ from datar.base import (
     tail,
 )
 from .utils import assert_iterable_equal, assert_equal
+import numpy as np  # noqa: F401
 
 
 def test_all_():
@@ -114,3 +115,15 @@ def test_outer():
     assert len(out) == 2
     assert_iterable_equal(out[0], [2, 3, 4])
     assert_iterable_equal(out[1], [3, 4, 5])
+
+
+def test_tail_zero():
+    assert_iterable_equal(tail([1, 2, 3], 0), [])
+
+
+def test_duplicated_nas():
+    assert_iterable_equal(duplicated([np.nan, np.nan]), [False, True])
+    assert_iterable_equal(
+        duplicated(np.array([np.nan, np.nan, 1.0])), [False, True, False]
+    )
+    assert_iterable_equal(duplicated([1, None, None]), [False, False, True])

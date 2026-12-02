@@ -81,6 +81,7 @@ def _c(*args):
 
 @length.register(object, backend="numpy")
 def _length(x):
+    # Match the pandas backend: 2-D arrays count rows, not elements.
     return make_array(x).shape[0]
 
 
@@ -95,15 +96,23 @@ def _lengths(x) -> NDArray[np.int_]:
 
 @order.register(object, backend="numpy")
 def _order(x, decreasing: bool = False, na_last: bool = True):
-    and_ = not na_last and decreasing
-    or_ = not na_last or decreasing
-    na = -np.inf if or_ and not and_ else np.inf
-
     x = make_array(x)
-    x = np.where(is_null(x), na, x)
-    out = np.argsort(x)
+    nulls = np.asarray(is_null(x), dtype=bool)
+    if not np.any(nulls):
+        out = np.argsort(x)
+        return out[::-1] if decreasing else out
 
-    return out[::-1] if decreasing else out
+    # Sort the non-null values first and place the nulls at the front
+    # or the back, so that object arrays with nulls (e.g. strings with
+    # None) can be ordered as well.
+    keep = np.flatnonzero(~nulls)
+    out = keep[np.argsort(x[keep])]
+    if decreasing:
+        out = out[::-1]
+    null_idx = np.flatnonzero(nulls)
+    if na_last:
+        return np.concatenate([out, null_idx])
+    return np.concatenate([null_idx, out])
 
 
 @sort.register(object, backend="numpy")
@@ -132,6 +141,10 @@ def _rank(x, na_last: bool = True, ties_method: str = "average"):
             "`rank` requires `scipy` package.\n" "Try: pip install -U scipy"
         ) from imperr
 
+    # R's ties methods use different names in scipy
+    ties_method = {"first": "ordinal"}.get(
+        ties_method, ties_method
+    )
     return stats.rankdata(x, method=ties_method)
 
 
@@ -192,7 +205,25 @@ def _seq(
     assert to is not None
 
     if length_out is not None:
-        by = (float(to) - float(from_)) / float(length_out)
+        # R: seq(from, to, length.out = n) divides the interval into n - 1
+        # steps, so the sequence always reaches `to`.
+        #   seq(1, 5, length.out = 3) -> 1 3 5
+        #   seq(1, 3, length.out = 2) -> 1 3
+        length_int = int(length_out)
+        if length_int <= 0:
+            return np.array([])
+        if length_int == 1:
+            return np.array([from_])
+
+        by = (float(to) - float(from_)) / float(length_int - 1)
+        out = np.array([from_ + n * by for n in range(length_int)])
+        # R keeps the sequence integral when it lands on whole numbers.
+        integral_ends = all(
+            isinstance(val, (int, np.integer)) for val in (from_, to)
+        )
+        if integral_ends and np.all(np.mod(out, 1) == 0):
+            out = out.astype(int)
+        return out
     elif by is None:
         by = 1 if to > from_ else -1
         length_out = to - from_ + 1 if to > from_ else from_ - to + 1
@@ -227,7 +258,7 @@ def _seq_len_int(length_out):
 
 @match.register(object, backend="numpy")
 def _match(x, table, nomatch=-1):
-    sorter = np.argsort(table)
+    sorter = np.argsort(table, kind="stable")
     searched = np.searchsorted(table, x, sorter=sorter).ravel()
     out = sorter.take(searched, mode="clip")
     out[~np.isin(x, table)] = nomatch

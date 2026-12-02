@@ -126,7 +126,14 @@ def test_seq():
     assert_iterable_equal(seq(None, length_out=3), [1, 2, 3])
     assert_iterable_equal(seq(None, to=3), [1, 2, 3])
     assert_iterable_equal(seq(3), [1, 2, 3])
-    assert_iterable_equal(seq(1, 3, length_out=2), [1, 2])
+    # R: seq(1, 3, length.out = 2) -> 1 3
+    assert_iterable_equal(seq(1, 3, length_out=2), [1, 3])
+    assert_iterable_equal(seq(1, 5, length_out=3), [1, 3, 5])
+    assert_iterable_equal(seq(1, 10, length_out=4), [1, 4, 7, 10])
+    assert_iterable_equal(seq(5, 1, length_out=3), [5, 3, 1])
+    assert_iterable_equal(seq(0, 1, length_out=5), [0, 0.25, 0.5, 0.75, 1])
+    assert_iterable_equal(seq(1, 5, length_out=1), [1])
+    assert_iterable_equal(seq(1, 5, length_out=0), [])
 
 
 def test_seq_along():

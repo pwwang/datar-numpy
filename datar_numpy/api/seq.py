@@ -204,7 +204,25 @@ def _seq(
     assert to is not None
 
     if length_out is not None:
-        by = (float(to) - float(from_)) / float(length_out)
+        # R: seq(from, to, length.out = n) divides the interval into n - 1
+        # steps, so the sequence always reaches `to`.
+        #   seq(1, 5, length.out = 3) -> 1 3 5
+        #   seq(1, 3, length.out = 2) -> 1 3
+        length_int = int(length_out)
+        if length_int <= 0:
+            return np.array([])
+        if length_int == 1:
+            return np.array([from_])
+
+        by = (float(to) - float(from_)) / float(length_int - 1)
+        out = np.array([from_ + n * by for n in range(length_int)])
+        # R keeps the sequence integral when it lands on whole numbers.
+        integral_ends = all(
+            isinstance(val, (int, np.integer)) for val in (from_, to)
+        )
+        if integral_ends and np.all(np.mod(out, 1) == 0):
+            out = out.astype(int)
+        return out
     elif by is None:
         by = 1 if to > from_ else -1
         length_out = to - from_ + 1 if to > from_ else from_ - to + 1

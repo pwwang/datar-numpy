@@ -1,0 +1,585 @@
+{
+ "repo": "datar-numpy",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_invariants.py::test_seq_length_out_reaches_to",
+   "invariant": "For any endpoints and length_out >= 2, seq(from, to, length_out=n) returns n evenly spaced values whose endpoints are from and to, with degenerate cases n=1 and n<=0 matching R.",
+   "primary_fix": "434b9ef8840bf3d27ba5b7cb680d91b3e40e15ef",
+   "fix_commits": [
+    "434b9ef8840bf3d27ba5b7cb680d91b3e40e15ef"
+   ],
+   "pre_fix_commit": "32d7d0cdddef0926f5abb13f0d85919dbfa5b1fb",
+   "demonstrated": "confirmed: FAILED at pre-fix 32d7d0cddd"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_numpy_version_parses_prerelease_and_short",
+   "invariant": "numpy_version() parses the leading numeric components of an arbitrary version string, including pre-release, local and short forms, into a 3-integer Version without raising.",
+   "primary_fix": "32d7d0cdddef0926f5abb13f0d85919dbfa5b1fb",
+   "fix_commits": [
+    "32d7d0cdddef0926f5abb13f0d85919dbfa5b1fb"
+   ],
+   "pre_fix_commit": "f39f99925a3818101e97d221d4e2a27be9562eff",
+   "demonstrated": "confirmed: FAILED at pre-fix f39f99925a"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_as_date_default_origin_is_r_epoch",
+   "invariant": "as_date applied to an integer day offset uses R's default origin 1970-01-01 (or an explicit origin) plus that many days.",
+   "primary_fix": "313f694164c45176a0b9b1fe281920591f6db169",
+   "fix_commits": [
+    "313f694164c45176a0b9b1fe281920591f6db169"
+   ],
+   "pre_fix_commit": "331a986614b418abb438b2d2f65c89b776714b15",
+   "demonstrated": "confirmed: FAILED at pre-fix 331a986614"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_cov_na_rm_drops_incomplete_pairs",
+   "invariant": "cov(x, y, na_rm=True) equals the covariance of the pairwise-complete observations and returns NaN when no complete pair exists.",
+   "primary_fix": "331a986614b418abb438b2d2f65c89b776714b15",
+   "fix_commits": [
+    "331a986614b418abb438b2d2f65c89b776714b15"
+   ],
+   "pre_fix_commit": "3c7a73c7655571a753190459538aec59990c3d8f",
+   "demonstrated": "confirmed: FAILED at pre-fix 3c7a73c765"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pmax_pmin_all_na_silent",
+   "invariant": "pmax and pmin with na_rm=True treat NaN as missing and return NaN silently for all-NA slices without RuntimeWarning.",
+   "primary_fix": "3c7a73c7655571a753190459538aec59990c3d8f",
+   "fix_commits": [
+    "3c7a73c7655571a753190459538aec59990c3d8f"
+   ],
+   "pre_fix_commit": "68481954ab5b4ad834479770ed5d29520d5110b9",
+   "demonstrated": "confirmed: FAILED at pre-fix 68481954ab"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_signif_zeros_are_silent_and_consistent",
+   "invariant": "signif returns zero unchanged and handles scalar or array inputs containing zeros without warnings, agreeing elementwise between scalar and array forms.",
+   "primary_fix": "68481954ab5b4ad834479770ed5d29520d5110b9",
+   "fix_commits": [
+    "c3d5399df235581c3f909b27240508582a3fe154",
+    "a4da383ed4285cd09bc03eb3ed4a5eb1cdbcb298",
+    "68481954ab5b4ad834479770ed5d29520d5110b9"
+   ],
+   "pre_fix_commit": "a7affe443a1ddc91203774e1716b33db366c5979",
+   "demonstrated": "confirmed: FAILED at pre-fix a7affe443a"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_which_min_max_ignore_na",
+   "invariant": "which_min and which_max ignore NA elements and return the index of the first extremum among non-NA values.",
+   "primary_fix": "a7affe443a1ddc91203774e1716b33db366c5979",
+   "fix_commits": [
+    "a7affe443a1ddc91203774e1716b33db366c5979"
+   ],
+   "pre_fix_commit": "12268fc3820f28f953b330a1468672d222bb0d70",
+   "demonstrated": "confirmed: FAILED at pre-fix 12268fc382"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_which_excludes_na",
+   "invariant": "which returns only indices whose non-NA elements are truthy, treating NA as false.",
+   "primary_fix": "12268fc3820f28f953b330a1468672d222bb0d70",
+   "fix_commits": [
+    "12268fc3820f28f953b330a1468672d222bb0d70"
+   ],
+   "pre_fix_commit": "a1548d931f7067cfc252ba31cf9c7d0d61af754b",
+   "demonstrated": "confirmed: FAILED at pre-fix a1548d931f"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_strtoi_empty_and_roundtrip",
+   "invariant": "strtoi converts integer strings back to their integer values and returns an empty integer result for empty input.",
+   "primary_fix": "a1548d931f7067cfc252ba31cf9c7d0d61af754b",
+   "fix_commits": [
+    "a1548d931f7067cfc252ba31cf9c7d0d61af754b"
+   ],
+   "pre_fix_commit": "aa7831dfc98ab364c92035ea4c722ce4085abfd5",
+   "demonstrated": "confirmed: FAILED at pre-fix aa7831dfc9"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_nchar_empty_and_length_contract",
+   "invariant": "nchar returns empty output for empty input and its chars/bytes lengths match character count and UTF-8 byte length.",
+   "primary_fix": "aa7831dfc98ab364c92035ea4c722ce4085abfd5",
+   "fix_commits": [
+    "aa7831dfc98ab364c92035ea4c722ce4085abfd5"
+   ],
+   "pre_fix_commit": "a8d1890cc74f5b260c11d36cdd45c499cee1c705",
+   "demonstrated": "confirmed: FAILED at pre-fix a8d1890cc7"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_strsplit_scalar_returns_length_one_list",
+   "invariant": "strsplit on a scalar string and scalar separator returns a length-1 container holding the split parts, agreeing with vector input.",
+   "primary_fix": "a8d1890cc74f5b260c11d36cdd45c499cee1c705",
+   "fix_commits": [
+    "a8d1890cc74f5b260c11d36cdd45c499cee1c705"
+   ],
+   "pre_fix_commit": "7700d5eb1da9e9a4b1e8cbb98bb57bcc1668b15d",
+   "demonstrated": "confirmed: FAILED at pre-fix 7700d5eb1d"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_grep_warning_uses_its_own_name",
+   "invariant": "grep warns about extra pattern arguments under its own name 'grep', distinct from 'grepl'.",
+   "primary_fix": "7700d5eb1da9e9a4b1e8cbb98bb57bcc1668b15d",
+   "fix_commits": [
+    "7700d5eb1da9e9a4b1e8cbb98bb57bcc1668b15d"
+   ],
+   "pre_fix_commit": "4129ed79e89d2f84456bcfb77dca55c7de1c6f1f",
+   "demonstrated": "confirmed: FAILED at pre-fix 4129ed79e8"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_nchar_keep_na_none_depends_on_type",
+   "invariant": "nchar with keep_na=None behaves as keep_na=(type_ != 'width') for every count type.",
+   "primary_fix": "4129ed79e89d2f84456bcfb77dca55c7de1c6f1f",
+   "fix_commits": [
+    "4129ed79e89d2f84456bcfb77dca55c7de1c6f1f"
+   ],
+   "pre_fix_commit": "3bcf54acbfaa1ef3f86c118e750cff22b5e860f2",
+   "demonstrated": "confirmed: FAILED at pre-fix 3bcf54acbf"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_chartr_is_simultaneous",
+   "invariant": "chartr translates characters simultaneously rather than sequentially, matching a single translation table for arbitrary overlapping old/new strings.",
+   "primary_fix": "3bcf54acbfaa1ef3f86c118e750cff22b5e860f2",
+   "fix_commits": [
+    "3bcf54acbfaa1ef3f86c118e750cff22b5e860f2"
+   ],
+   "pre_fix_commit": "e590409a8a464e17f5a24b286f46a0eaa0e89406",
+   "demonstrated": "confirmed: FAILED at pre-fix e590409a8a"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_is_integer_numeric_reject_bools",
+   "invariant": "is_integer and is_numeric reject booleans (scalar and array) while accepting integers/numbers and keeping logicals logical.",
+   "primary_fix": "e590409a8a464e17f5a24b286f46a0eaa0e89406",
+   "fix_commits": [
+    "e590409a8a464e17f5a24b286f46a0eaa0e89406"
+   ],
+   "pre_fix_commit": "cf09d0eeec402ce6c795736a3229e4a586a6d3af",
+   "demonstrated": "confirmed: FAILED at pre-fix cf09d0eeec"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_is_true_only_accepts_boolean_true",
+   "invariant": "is_true is true only for the boolean true value (and 0-d boolean arrays), not numeric 1 equivalents.",
+   "primary_fix": "cf09d0eeec402ce6c795736a3229e4a586a6d3af",
+   "fix_commits": [
+    "cf09d0eeec402ce6c795736a3229e4a586a6d3af"
+   ],
+   "pre_fix_commit": "877d3970cb5125cbe49876fabe269306aaef2549",
+   "demonstrated": "confirmed: FAILED at pre-fix 877d3970cb"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_is_false_only_accepts_boolean_false",
+   "invariant": "is_false is true only for the boolean false value (and 0-d boolean arrays), not numeric 0 equivalents.",
+   "primary_fix": "877d3970cb5125cbe49876fabe269306aaef2549",
+   "fix_commits": [
+    "877d3970cb5125cbe49876fabe269306aaef2549"
+   ],
+   "pre_fix_commit": "d7887e237477d629815b3e15d0b3b8cae3edf16e",
+   "demonstrated": "confirmed: FAILED at pre-fix d7887e2374"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_duplicated_treats_nulls_as_equal",
+   "invariant": "duplicated treats all NA elements (None and NaN) as equal to each other in both forward and from_last directions.",
+   "primary_fix": "d7887e237477d629815b3e15d0b3b8cae3edf16e",
+   "fix_commits": [
+    "d7887e237477d629815b3e15d0b3b8cae3edf16e"
+   ],
+   "pre_fix_commit": "45c4ffa719fec9faed598685768a49645d4e9dd4",
+   "demonstrated": "confirmed: FAILED at pre-fix 45c4ffa719"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_tail_and_head_with_zero",
+   "invariant": "tail(x, n) and head(x, n) with n=0 return empty results and otherwise select the expected prefix/suffix elements.",
+   "primary_fix": "45c4ffa719fec9faed598685768a49645d4e9dd4",
+   "fix_commits": [
+    "45c4ffa719fec9faed598685768a49645d4e9dd4"
+   ],
+   "pre_fix_commit": "3d14f7498f7939f864159af0a6bb25b693e78014",
+   "demonstrated": "confirmed: FAILED at pre-fix 3d14f7498f"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_rank_ties_first_is_ordinal_stable",
+   "invariant": "rank with ties_method='first' assigns stable 1-based ordinal ranks in input order for tied values.",
+   "primary_fix": "3d14f7498f7939f864159af0a6bb25b693e78014",
+   "fix_commits": [
+    "3d14f7498f7939f864159af0a6bb25b693e78014"
+   ],
+   "pre_fix_commit": "66c4d52d6262d127ab6431bd4097b2fd7711b53a",
+   "demonstrated": "confirmed: FAILED at pre-fix 66c4d52d62"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_order_object_nulls_na_last_and_decreasing",
+   "invariant": "order and sort handle object arrays containing nulls, place nulls according to na_last, sort non-nulls in the requested direction and agree with each other.",
+   "primary_fix": "66c4d52d6262d127ab6431bd4097b2fd7711b53a",
+   "fix_commits": [
+    "66c4d52d6262d127ab6431bd4097b2fd7711b53a"
+   ],
+   "pre_fix_commit": "b6332dccb565491e7375c8ff938ed93198b61dd7",
+   "demonstrated": "confirmed: FAILED at pre-fix b6332dccb5"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_match_returns_first_table_index",
+   "invariant": "match returns the first index of a value in a table with duplicate entries and nomatch when absent.",
+   "primary_fix": "b6332dccb565491e7375c8ff938ed93198b61dd7",
+   "fix_commits": [
+    "b6332dccb565491e7375c8ff938ed93198b61dd7"
+   ],
+   "pre_fix_commit": "55edeb643297fe90a0965d15e0ff8c569dd7bc43",
+   "demonstrated": "confirmed: FAILED at pre-fix 55edeb6432"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_quantile_accepts_method_name_passthrough",
+   "invariant": "quantile accepts a numpy method name such as 'linear' directly and agrees with the corresponding R type value.",
+   "primary_fix": "40d085d85c73d85585f10da988b873887dc14032",
+   "fix_commits": [
+    "40d085d85c73d85585f10da988b873887dc14032"
+   ],
+   "pre_fix_commit": "7010d4653941a558dd584465ed24ff339e9a87c3",
+   "demonstrated": "confirmed: FAILED at pre-fix 7010d46539"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_as_integer_truncates_toward_zero",
+   "invariant": "as_integer truncates finite floats toward zero for both scalars and arrays rather than flooring negatives.",
+   "primary_fix": "ac15e003c96dfdac6e864c8fe98cffd9c5ab02b9",
+   "fix_commits": [
+    "3817d221211660356ed37111c2f72455253f97b8",
+    "ac15e003c96dfdac6e864c8fe98cffd9c5ab02b9"
+   ],
+   "pre_fix_commit": "3817d221211660356ed37111c2f72455253f97b8",
+   "demonstrated": "confirmed: FAILED at pre-fix 3817d22121"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_string_functions_coerce_non_string_inputs",
+   "invariant": "String functions toupper, tolower, trimws, chartr, startswith and endswith coerce non-string scalar/array inputs to strings.",
+   "primary_fix": "90eba0840269a8f4ec80d0645b4735e9f8031955",
+   "fix_commits": [
+    "90eba0840269a8f4ec80d0645b4735e9f8031955"
+   ],
+   "pre_fix_commit": "528c9a0af53875ce99aea06afa8fdc475298f367",
+   "demonstrated": "confirmed: ERRORED at pre-fix 528c9a0af5"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_setdiff_preserves_first_occurrence_order",
+   "invariant": "setdiff preserves the order of first appearance in x, removes duplicates and drops elements present in y.",
+   "primary_fix": "866b3db2b33006e5b9fb9f16405d85972a1e35b2",
+   "fix_commits": [
+    "866b3db2b33006e5b9fb9f16405d85972a1e35b2"
+   ],
+   "pre_fix_commit": "607a31025c89bc2c754557b2bf230ecc0ba6ff30",
+   "demonstrated": "confirmed: ERRORED at pre-fix 607a31025c"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "b53ca56ba247417c282b88b64f0e1f497c2de6d0",
+   "date": "2026-12-01",
+   "subject": "fix(ci): make the matrix an explicit list so both numpy pins run",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only - no runtime code change"
+  },
+  {
+   "sha": "17f1e02f562e3a505c265ba2024a58c0bfd34706",
+   "date": "2026-12-01",
+   "subject": "fix(lock): refresh python-simpleconf so Python 3.14 can install",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "lockfile only - no runtime code change"
+  },
+  {
+   "sha": "434b9ef8840bf3d27ba5b7cb680d91b3e40e15ef",
+   "date": "2026-12-01",
+   "subject": "fix(seq): align length_out with R",
+   "module": "datar_numpy/api/seq.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_seq_length_out_reaches_to",
+   "reason": null
+  },
+  {
+   "sha": "32d7d0cdddef0926f5abb13f0d85919dbfa5b1fb",
+   "date": "2026-12-01",
+   "subject": "fix: numpy_version() crashes on pre-release and local version strings",
+   "module": "datar_numpy/utils.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_numpy_version_parses_prerelease_and_short",
+   "reason": null
+  },
+  {
+   "sha": "b11cc8f5325d82b44ab8cea72062c52fc7bac762",
+   "date": "2026-12-01",
+   "subject": "test: add regression tests for the audit fixes",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - no runtime code change"
+  },
+  {
+   "sha": "313f694164c45176a0b9b1fe281920591f6db169",
+   "date": "2026-12-01",
+   "subject": "fix: as_date uses a default origin one day before R's",
+   "module": "datar_numpy/api/date.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_as_date_default_origin_is_r_epoch",
+   "reason": null
+  },
+  {
+   "sha": "331a986614b418abb438b2d2f65c89b776714b15",
+   "date": "2026-12-01",
+   "subject": "fix: cov ignores na_rm",
+   "module": "datar_numpy/api/arithm.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_cov_na_rm_drops_incomplete_pairs",
+   "reason": null
+  },
+  {
+   "sha": "3c7a73c7655571a753190459538aec59990c3d8f",
+   "date": "2026-12-01",
+   "subject": "fix: pmax and pmin warn on all-NA slices",
+   "module": "datar_numpy/api/arithm.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_pmax_pmin_all_na_silent",
+   "reason": null
+  },
+  {
+   "sha": "68481954ab5b4ad834479770ed5d29520d5110b9",
+   "date": "2026-12-01",
+   "subject": "fix: signif emits warnings for arrays containing zeros",
+   "module": "datar_numpy/api/arithm.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_signif_zeros_are_silent_and_consistent",
+   "reason": null
+  },
+  {
+   "sha": "a7affe443a1ddc91203774e1716b33db366c5979",
+   "date": "2026-12-01",
+   "subject": "fix: which_min and which_max do not ignore NAs",
+   "module": "datar_numpy/api/which.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_which_min_max_ignore_na",
+   "reason": null
+  },
+  {
+   "sha": "12268fc3820f28f953b330a1468672d222bb0d70",
+   "date": "2026-12-01",
+   "subject": "fix: which counts NA as TRUE",
+   "module": "datar_numpy/api/which.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_which_excludes_na",
+   "reason": null
+  },
+  {
+   "sha": "a1548d931f7067cfc252ba31cf9c7d0d61af754b",
+   "date": "2026-12-01",
+   "subject": "fix: strtoi fails on empty input",
+   "module": "datar_numpy/api/string.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_strtoi_empty_and_roundtrip",
+   "reason": null
+  },
+  {
+   "sha": "aa7831dfc98ab364c92035ea4c722ce4085abfd5",
+   "date": "2026-12-01",
+   "subject": "fix: nchar fails on empty input",
+   "module": "datar_numpy/api/string.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_nchar_empty_and_length_contract",
+   "reason": null
+  },
+  {
+   "sha": "a8d1890cc74f5b260c11d36cdd45c499cee1c705",
+   "date": "2026-12-01",
+   "subject": "fix: strsplit returns a 2-D array for a scalar string",
+   "module": "datar_numpy/api/string.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_strsplit_scalar_returns_length_one_list",
+   "reason": null
+  },
+  {
+   "sha": "7700d5eb1da9e9a4b1e8cbb98bb57bcc1668b15d",
+   "date": "2026-12-01",
+   "subject": "fix: grep warns as grepl",
+   "module": "datar_numpy/api/string.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_grep_warning_uses_its_own_name",
+   "reason": null
+  },
+  {
+   "sha": "4129ed79e89d2f84456bcfb77dca55c7de1c6f1f",
+   "date": "2026-12-01",
+   "subject": "fix: nchar ignores type_ when keep_na is None",
+   "module": "datar_numpy/api/string.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_nchar_keep_na_none_depends_on_type",
+   "reason": null
+  },
+  {
+   "sha": "3bcf54acbfaa1ef3f86c118e750cff22b5e860f2",
+   "date": "2026-12-01",
+   "subject": "fix: chartr replaces characters sequentially, corrupting overlaps",
+   "module": "datar_numpy/api/string.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_chartr_is_simultaneous",
+   "reason": null
+  },
+  {
+   "sha": "e590409a8a464e17f5a24b286f46a0eaa0e89406",
+   "date": "2026-12-01",
+   "subject": "fix: is_integer and is_numeric treat bools as numbers",
+   "module": "datar_numpy/api/asis.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_is_integer_numeric_reject_bools",
+   "reason": null
+  },
+  {
+   "sha": "cf09d0eeec402ce6c795736a3229e4a586a6d3af",
+   "date": "2026-12-01",
+   "subject": "fix: is_true treats 1 as TRUE",
+   "module": "datar_numpy/api/asis.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_is_true_only_accepts_boolean_true",
+   "reason": null
+  },
+  {
+   "sha": "877d3970cb5125cbe49876fabe269306aaef2549",
+   "date": "2026-12-01",
+   "subject": "fix: is_false treats 0 as FALSE",
+   "module": "datar_numpy/api/asis.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_is_false_only_accepts_boolean_false",
+   "reason": null
+  },
+  {
+   "sha": "d7887e237477d629815b3e15d0b3b8cae3edf16e",
+   "date": "2026-12-01",
+   "subject": "fix: duplicated misses NA elements",
+   "module": "datar_numpy/api/sets.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_duplicated_treats_nulls_as_equal",
+   "reason": null
+  },
+  {
+   "sha": "45c4ffa719fec9faed598685768a49645d4e9dd4",
+   "date": "2026-12-01",
+   "subject": "fix: tail returns the whole vector when n is 0",
+   "module": "datar_numpy/api/sets.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_tail_and_head_with_zero",
+   "reason": null
+  },
+  {
+   "sha": "3d14f7498f7939f864159af0a6bb25b693e78014",
+   "date": "2026-12-01",
+   "subject": "fix: rank fails with ties_method=\"first\"",
+   "module": "datar_numpy/api/seq.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_rank_ties_first_is_ordinal_stable",
+   "reason": null
+  },
+  {
+   "sha": "66c4d52d6262d127ab6431bd4097b2fd7711b53a",
+   "date": "2026-12-01",
+   "subject": "fix: order fails on object arrays with nulls",
+   "module": "datar_numpy/api/seq.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_order_object_nulls_na_last_and_decreasing",
+   "reason": null
+  },
+  {
+   "sha": "b6332dccb565491e7375c8ff938ed93198b61dd7",
+   "date": "2026-12-01",
+   "subject": "fix: match returns a non-first index for duplicated table entries",
+   "module": "datar_numpy/api/seq.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_match_returns_first_table_index",
+   "reason": null
+  },
+  {
+   "sha": "60e8ca49c684cc9a3d3fe09474d760cbb34a0bf9",
+   "date": "2026-04-15",
+   "subject": "fix: update make_array function signature to allow None as dtype",
+   "module": "datar_numpy/utils.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing-only annotation change - no runtime behavior change"
+  },
+  {
+   "sha": "a4da383ed4285cd09bc03eb3ed4a5eb1cdbcb298",
+   "date": "2024-02-08",
+   "subject": "fix: fix when x is not scalar for signif (#201)",
+   "module": "datar_numpy/api/arithm.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_signif_zeros_are_silent_and_consistent",
+   "reason": null
+  },
+  {
+   "sha": "c3d5399df235581c3f909b27240508582a3fe154",
+   "date": "2024-02-05",
+   "subject": "fix: signif function crashes with 0 (pwwang/datar#201)",
+   "module": "datar_numpy/api/arithm.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_signif_zeros_are_silent_and_consistent",
+   "reason": null
+  },
+  {
+   "sha": "ac15e003c96dfdac6e864c8fe98cffd9c5ab02b9",
+   "date": "2022-12-02",
+   "subject": "Fix as_integer on floats",
+   "module": "datar_numpy/api/asis.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_as_integer_truncates_toward_zero",
+   "reason": null
+  },
+  {
+   "sha": "3817d221211660356ed37111c2f72455253f97b8",
+   "date": "2022-12-02",
+   "subject": "Fix as_integer on floats",
+   "module": "datar_numpy/api/asis.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_as_integer_truncates_toward_zero",
+   "reason": null
+  },
+  {
+   "sha": "c96bbd513eb9f4d88716992ae39b9f95926d6c1d",
+   "date": "2022-12-01",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only - no runtime code change"
+  },
+  {
+   "sha": "40d085d85c73d85585f10da988b873887dc14032",
+   "date": "2022-12-01",
+   "subject": "Fix quantile",
+   "module": "datar_numpy/api/arithm.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_quantile_accepts_method_name_passthrough",
+   "reason": null
+  },
+  {
+   "sha": "8dafc8964913d164fd8c543e5179f3ee6415fabf",
+   "date": "2022-12-01",
+   "subject": "Fix CI by adding scipy",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only - no runtime code change"
+  },
+  {
+   "sha": "90eba0840269a8f4ec80d0645b4735e9f8031955",
+   "date": "2022-11-29",
+   "subject": "Fixes for datar-pandas",
+   "module": "datar_numpy/api/string.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_string_functions_coerce_non_string_inputs",
+   "reason": null
+  },
+  {
+   "sha": "866b3db2b33006e5b9fb9f16405d85972a1e35b2",
+   "date": "2022-11-02",
+   "subject": "Fix is_null and setdiff",
+   "module": "datar_numpy/api/sets.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_setdiff_preserves_first_occurrence_order",
+   "reason": null
+  }
+ ]
+}

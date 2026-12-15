@@ -1,0 +1,247 @@
+{
+ "repo": "datar-numpy",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.57,
+  "tail": "..........................                                               [100%]\n============================= slowest 5 durations ==============================\n0.41s call     tests/property/test_invariants.py::test_rank_ties_first_is_ordinal_stable\n0.05s call     tests/property/test_invariants.py::test_as_integer_truncates_toward_zero\n0.04s call     tests/property/test_invariants.py::test_signif_zeros_are_silent_and_consistent\n0.04s call     tests/property/test_invariants.py::test_cov_na_rm_drops_incomplete_pairs\n0.04s call     tests/property/test_invariants.py::test_which_excludes_na\n26 passed in 1.30s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_invariants.py::test_seq_length_out_reaches_to",
+   "pre_fix_commit": "32d7d0cdddef0926f5abb13f0d85919dbfa5b1fb",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "    |     # The test always failed when commented parts were varied together.\n    |     from_=0,  # or any other generated value\n    |     to=0,  # or any other generated value\n    |     n=0,\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_seq_length_out_reaches_to - Ex...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.46s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_numpy_version_parses_prerelease_and_short",
+   "pre_fix_commit": "f39f99925a3818101e97d221d4e2a27be9562eff",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "    |     short=True,\n    | )\n    | Explanation:\n    |     These lines were always and only run by failing test cases:\n    |         /home/pwwang/github/.opt-run/property/prefix/datar-numpy-f39f99925a/tests/property/test_invariants.py:118\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_numpy_version_parses_prerelease_and_short\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.00s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_as_date_default_origin_is_r_epoch",
+   "pre_fix_commit": "331a986614b418abb438b2d2f65c89b776714b15",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "E       origin=None,\nE   )\nE   Explanation:\nE       These lines were always and only run by failing test cases:\nE           /home/pwwang/github/.opt-run/property/prefix/datar-numpy-331a986614/datar_numpy/api/date.py:117\nE           /home/pwwang/github/.opt-run/property/prefix/datar-numpy-331a986614/tests/property/test_invariants.py:147\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_as_date_default_origin_is_r_epoch\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.40s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_cov_na_rm_drops_incomplete_pairs",
+   "pre_fix_commit": "3c7a73c7655571a753190459538aec59990c3d8f",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.8,
+   "tail": "    |     pairs=[],\n    | )\n    | Explanation:\n    |     These lines were always and only run by failing test cases:\n    |         /home/pwwang/github/datar-numpy/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:122\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_cov_na_rm_drops_incomplete_pairs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.46s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pmax_pmin_all_na_silent",
+   "pre_fix_commit": "68481954ab5b4ad834479770ed5d29520d5110b9",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "airs=[(nan, nan)],\nE   )\nE   Explanation:\nE       These lines were always and only run by failing test cases:\nE           /home/pwwang/github/datar-numpy/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:141\nE           /home/pwwang/github/datar-numpy/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:500\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_pmax_pmin_all_na_silent - Runt...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.34s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_signif_zeros_are_silent_and_consistent",
+   "pre_fix_commit": "a7affe443a1ddc91203774e1716b33db366c5979",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "                              ^^^^^^^^^^^^^^^^^^^\nE   RuntimeWarning: divide by zero encountered in log10\nE   Failing test case: test_signif_zeros_are_silent_and_consistent(\nE       vals=[0.0],\nE       digits=1,\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_signif_zeros_are_silent_and_consistent\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.53s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_which_min_max_ignore_na",
+   "pre_fix_commit": "12268fc3820f28f953b330a1468672d222bb0d70",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "    assert which_min(arr) == exp_min\nE   assert np.int64(0) == 1\nE    +  where np.int64(0) = which_min(array([nan,  0.]))\nE   Failing test case: test_which_min_max_ignore_na(\nE       xs=[nan, 0.0],\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_which_min_max_ignore_na - asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.31s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_which_excludes_na",
+   "pre_fix_commit": "a1548d931f7067cfc252ba31cf9c7d0d61af754b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "E     \nE     Left contains one more item: np.int64(0)\nE     Use -v to get more diff\nE   Failing test case: test_which_excludes_na(\nE       elems=[nan],\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_which_excludes_na - assert [np...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.28s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_strtoi_empty_and_roundtrip",
+   "pre_fix_commit": "aa7831dfc98ab364c92035ea4c722ce4085abfd5",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "n3.12/site-packages/numpy/lib/_function_base_impl.py:2564: in _get_ufunc_and_otypes\n    raise ValueError('cannot call `vectorize` on size 0 inputs '\nE   ValueError: cannot call `vectorize` on size 0 inputs unless `otypes` is set\nE   Failing test case: test_strtoi_empty_and_roundtrip(\nE       nums=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_strtoi_empty_and_roundtrip - V...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.45s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_nchar_empty_and_length_contract",
+   "pre_fix_commit": "a8d1890cc74f5b260c11d36cdd45c499cee1c705",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "12/site-packages/numpy/lib/_function_base_impl.py:2564: in _get_ufunc_and_otypes\n    raise ValueError('cannot call `vectorize` on size 0 inputs '\nE   ValueError: cannot call `vectorize` on size 0 inputs unless `otypes` is set\nE   Failing test case: test_nchar_empty_and_length_contract(\nE       strs=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_nchar_empty_and_length_contract\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.08s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_strsplit_scalar_returns_length_one_list",
+   "pre_fix_commit": "7700d5eb1da9e9a4b1e8cbb98bb57bcc1668b15d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "E     \nE     Left contains one more item: 1\nE     Use -v to get more diff\nE   Failing test case: test_strsplit_scalar_returns_length_one_list(\nE       parts=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_strsplit_scalar_returns_length_one_list\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.51s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_grep_warning_uses_its_own_name",
+   "pre_fix_commit": "4129ed79e89d2f84456bcfb77dca55c7de1c6f1f",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "(...), argument `pattern` has length > 1 and only the first element will be used\nWARNING  datar:string.py:36 [datar_numpy] In grepl(...), argument `pattern` has length > 1 and only the first element will be used\nWARNING  datar:string.py:36 [datar_numpy] In grepl(...), argument `pattern` has length > 1 and only the first element will be used\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_grep_warning_uses_its_own_name\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.51s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_nchar_keep_na_none_depends_on_type",
+   "pre_fix_commit": "3bcf54acbfaa1ef3f86c118e750cff22b5e860f2",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "E       x=None,\nE       type_='width',\nE   )\nE   Explanation:\nE       These lines were always and only run by failing test cases:\nE           /home/pwwang/github/datar-numpy/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py:789\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_nchar_keep_na_none_depends_on_type\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.70s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_chartr_is_simultaneous",
+   "pre_fix_commit": "e590409a8a464e17f5a24b286f46a0eaa0e89406",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "E   (note: 1 other explicit example also failed with this error; use Verbosity.verbose to view)\nE   Failing explicit example: test_chartr_is_simultaneous(\nE       old='aa',\nE       new='ba',\nE       strings=['a'],\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_chartr_is_simultaneous - Asser...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.34s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_is_integer_numeric_reject_bools",
+   "pre_fix_commit": "cf09d0eeec402ce6c795736a3229e4a586a6d3af",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "E   Failing test case: test_is_integer_numeric_reject_bools(\nE       # The test always failed when commented parts were varied together.\nE       b=False,  # or any other generated value\nE       i=0,  # or any other generated value\nE       f=0.0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_is_integer_numeric_reject_bools\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.55s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_is_true_only_accepts_boolean_true",
+   "pre_fix_commit": "877d3970cb5125cbe49876fabe269306aaef2549",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "    |  +  where True = bool(True)\n    |  +    where True = is_true(1)\n    | Failing test case: test_is_true_only_accepts_boolean_true(\n    |     v=1,\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_is_true_only_accepts_boolean_true\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.98s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_is_false_only_accepts_boolean_false",
+   "pre_fix_commit": "d7887e237477d629815b3e15d0b3b8cae3edf16e",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "    |  +  where True = bool(True)\n    |  +    where True = is_false(0)\n    | Failing test case: test_is_false_only_accepts_boolean_false(\n    |     v=0,\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_is_false_only_accepts_boolean_false\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.10s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_duplicated_treats_nulls_as_equal",
+   "pre_fix_commit": "45c4ffa719fec9faed598685768a49645d4e9dd4",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "E     At index 1 diff: np.False_ != True\nE     Use -v to get more diff\nE   Failing test case: test_duplicated_treats_nulls_as_equal(\nE       elems=[None, nan],\nE       from_last=False,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_duplicated_treats_nulls_as_equal\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.33s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_tail_and_head_with_zero",
+   "pre_fix_commit": "3d14f7498f7939f864159af0a6bb25b693e78014",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "E     Left contains one more item: np.int64(0)\nE     Use -v to get more diff\nE   Failing test case: test_tail_and_head_with_zero(\nE       xs=[0],  # or any other generated value\nE       n=0,\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_tail_and_head_with_zero - asse...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.43s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_rank_ties_first_is_ordinal_stable",
+   "pre_fix_commit": "66c4d52d6262d127ab6431bd4097b2fd7711b53a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "../../../../datar-numpy/.venv/lib/python3.12/site-packages/scipy/stats/_stats_py.py:10319: in rankdata\n    raise ValueError(f'unknown method \"{method}\"')\nE   ValueError: unknown method \"first\"\nE   Failing test case: test_rank_ties_first_is_ordinal_stable(\nE       xs=[0],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_rank_ties_first_is_ordinal_stable\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.93s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_order_object_nulls_na_last_and_decreasing",
+   "pre_fix_commit": "b6332dccb565491e7375c8ff938ed93198b61dd7",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "    |     # The test always failed when commented parts were varied together.\n    |     xs=[''],\n    |     decreasing=False,  # or any other generated value\n    |     na_last=False,  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_order_object_nulls_na_last_and_decreasing\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.57s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_match_returns_first_table_index",
+   "pre_fix_commit": "55edeb643297fe90a0965d15e0ff8c569dd7bc43",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "0, 0, 0, 0, 0, 0, 0, 0, 0, 1],\nE   )\nE   Explanation:\nE       These lines were always and only run by failing test cases:\nE           /home/pwwang/github/datar-numpy/.venv/lib/python3.12/site-packages/numpy/_core/arrayprint.py:1316\nE           /home/pwwang/github/datar-numpy/.venv/lib/python3.12/site-packages/numpy/_core/arrayprint.py:1317\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_match_returns_first_table_index\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.67s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_quantile_accepts_method_name_passthrough",
+   "pre_fix_commit": "7010d4653941a558dd584465ed24ff339e9a87c3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "E   KeyError: 'linear'\nE   Failing test case: test_quantile_accepts_method_name_passthrough(\nE       # The test always failed when commented parts were varied together.\nE       xs=[0.0, 0.0],  # or any other generated value\nE       probs=[0.0],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_quantile_accepts_method_name_passthrough\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.69s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_as_integer_truncates_toward_zero",
+   "pre_fix_commit": "3817d221211660356ed37111c2f72455253f97b8",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "E   AttributeError: module 'numpy' has no attribute 'VisibleDeprecationWarning'\nE   Failing test case: test_as_integer_truncates_toward_zero(\nE       # The test always failed when commented parts were varied together.\nE       v=0.0,  # or any other generated value\nE       rest=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_as_integer_truncates_toward_zero\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.59s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_string_functions_coerce_non_string_inputs",
+   "pre_fix_commit": "528c9a0af53875ce99aea06afa8fdc475298f367",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/property/test_invariants.py:47: in <module>\n    from datar_numpy.utils import numpy_version\nE   ImportError: cannot import name 'numpy_version' from 'datar_numpy.utils' (/home/pwwang/github/.opt-run/property/prefix/datar-numpy-528c9a0af5/datar_numpy/utils.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.21s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_setdiff_preserves_first_occurrence_order",
+   "pre_fix_commit": "607a31025c89bc2c754557b2bf230ecc0ba6ff30",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "ython3.12/site-packages/datar/core/plugin.py:13: in _collect\n    out = makecall(call)\n          ^^^^^^^^^^^^^^\n../../../../datar-numpy/.venv/lib/python3.12/site-packages/simplug/__init__.py:237: in makecall\n    raise ResultError(err_msg) from exc\nE   simplug.ResultError: Error while calling hook implementation, plugin=numpy; spec=base_api\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py - simplug.ResultError: Error while ca...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.24s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}

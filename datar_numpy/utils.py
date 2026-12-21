@@ -82,7 +82,14 @@ def is_null(x: Any) -> bool | npt.NDArray[np.bool_]:
         isnull_atomic = (
             lambda x: x is None or (isinstance(x, Number) and x != x)
         )
-        return np.vectorize(isnull_atomic, [bool])(x)
+        # Non-float input (strings, objects, mixed lists) reaches this path.
+        # numpy's vectorized call can report "invalid value encountered in
+        # <lambda> (vectorized)" while it converts the array, and the suite
+        # runs with filterwarnings=error, so that spurious warning becomes a
+        # failure on some interpreter builds. The comparison itself (NaN !=
+        # NaN) is not an invalid operation here, so silence the flag.
+        with np.errstate(invalid="ignore"):
+            return np.vectorize(isnull_atomic, [bool])(x)
 
 
 def make_array(x: Any, dtype: DTypeLike | None = None) -> np.ndarray:
